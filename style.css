@@ -1,0 +1,537 @@
+/* --- Core Identity Variables & System Setup --- */
+:root {
+    --bg-main: #000000;
+    --bg-card: rgba(0, 0, 0, 0.8);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glow: rgba(255, 255, 255, 0.18);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    
+    --clr-cyan: #00f2fe;
+    --clr-purple: #9d4edd;
+    --clr-green: #00e676;
+    --clr-yellow: #ffb703;
+    --clr-red: #ff5252;
+    
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.light-theme {
+    --bg-main: #f0f4f8;
+    --bg-card: rgba(255, 255, 255, 0.8);
+    --border-glass: rgba(15, 23, 42, 0.08);
+    --border-glow: rgba(15, 23, 42, 0.15);
+    --text-primary: #0f172a;
+    --text-muted: #64748b;
+    --clr-cyan: #0284c7;
+    --clr-purple: #7c3aed;
+    --clr-green: #16a34a;
+    --clr-yellow: #d97706;
+    --clr-red: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: var(--transition);
+}
+
+/* --- Animated Vector Cybersecurity Grid Layer --- */
+.cyber-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-image: 
+        linear-gradient(to right, rgba(0, 242, 254, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 242, 254, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Navigation Header Configurations --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.logo {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.quote-ticker {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* --- Layout Matrices --- */
+.dashboard-container {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.5rem;
+}
+
+.dash-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.dashboard-footer-grid {
+    max-width: 1400px;
+    margin: 0 auto 3rem auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* --- Glassmorphic Container Architecture --- */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: var(--transition);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.glass-card:hover {
+    border-color: var(--border-glow);
+    box-shadow: 0 8px 32px 0 rgba(0, 242, 254, 0.05);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 0.75rem;
+}
+
+.card-header h2 {
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* --- Functional UI Component Structures --- */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    overflow: hidden;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 1rem 3.5rem 1rem 1rem;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.btn-input-action {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 0 0.75rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-input-action:hover {
+    color: var(--clr-cyan);
+}
+
+.metrics-summary {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1.25rem;
+}
+
+.metric-block {
+    display: flex;
+    flex-direction: column;
+}
+
+.lbl {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+.val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: var(--font-mono);
+}
+
+.val-sm {
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: var(--font-mono);
+}
+
+/* Dynamic Strength Bar System */
+.progress-container {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 3px;
+    margin: 1rem 0;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--clr-red);
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+.quick-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.stat-box {
+    background: rgba(0, 0, 0, 0.15);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid var(--border-glass);
+}
+
+.entropy-note {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.75rem;
+    line-height: 1.4;
+}
+
+/* --- Password Generator Interface elements --- */
+.gen-output-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-glass);
+    margin-bottom: 1.25rem;
+}
+
+.gen-display {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    word-break: break-all;
+}
+
+.gen-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.control-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.control-row label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--clr-cyan);
+    cursor: pointer;
+    box-shadow: 0 0 8px var(--clr-cyan);
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.check-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-left: 28px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    user-select: none;
+}
+
+.check-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0; width: 0;
+}
+
+.checkmark {
+    position: absolute;
+    top: 0; left: 0;
+    height: 18px; width: 18px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    border-radius: 4px;
+}
+
+.check-container:hover input ~ .checkmark {
+    border-color: var(--clr-cyan);
+}
+
+.check-container input:checked ~ .checkmark {
+    background-color: var(--clr-cyan);
+    border-color: var(--clr-cyan);
+}
+
+.checkmark:after {
+    content: "";
+    position: absolute;
+    display: none;
+    left: 5px; top: 2px;
+    width: 4px; height: 8px;
+    border: solid #000;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+
+.check-container input:checked ~ .checkmark:after {
+    display: block;
+}
+
+/* --- General Checklist Audit Display --- */
+.checklist {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.checklist li {
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: var(--transition);
+}
+
+/* --- Data Table Design Layout --- */
+.table-wrapper {
+    overflow-x: auto;
+    max-height: 220px;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    text-align: left;
+}
+
+.history-table th, .history-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.history-table th {
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.history-table td {
+    font-family: var(--font-mono);
+}
+
+/* --- Educational Component (Accordion) --- */
+.edu-accordion details {
+    border-bottom: 1px solid var(--border-glass);
+    padding: 0.75rem 0;
+}
+
+.edu-accordion summary {
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    font-size: 0.9rem;
+    padding: 0.25rem 0;
+}
+
+.edu-accordion p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    line-height: 1.5;
+}
+
+/* --- Universal Buttons / Interactive Controls --- */
+.btn {
+    padding: 0.75rem 1.25rem;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition);
+    font-size: 0.9rem;
+}
+
+.btn-primary { background: var(--clr-cyan); color: #000; }
+.btn-primary:hover { opacity: 0.9; box-shadow: 0 0 12px rgba(0,242,254,0.4); }
+.btn-secondary { background: rgba(255, 255, 255, 0.08); color: var(--text-primary); border: 1px solid var(--border-glass); }
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.15); }
+.btn-danger { background: var(--clr-red); color: white; }
+.btn-icon { background: none; border: none; color: var(--text-primary); font-size: 1.2rem; cursor: pointer; }
+.btn-icon-only { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 1rem; transition: var(--transition); }
+.btn-icon-only:hover { color: var(--clr-cyan); }
+.btn-sm { padding: 0.4rem 0.75rem; font-size: 0.75rem; border-radius: 6px; }
+.btn-block { width: 100%; justify-content: center; }
+
+/* --- Security Directives / Mitigations --- */
+.rec-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+.rec-item {
+    padding: 0.5rem;
+    border-left: 3px solid var(--clr-yellow);
+    background: rgba(255, 183, 3, 0.05);
+    font-size: 0.85rem;
+}
+
+/* --- System Feedback Components --- */
+.toast-notification {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: #00f2fe;
+    color: #000;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition);
+    z-index: 9999;
+    pointer-events: none;
+}
+.toast-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chart-wrapper {
+    position: relative;
+    height: 180px;
+    width: 100%;
+}
+
+/* Utility State Definitions */
+.text-cyan { color: var(--clr-cyan); }
+.text-purple { color: var(--clr-purple); }
+.text-green { color: var(--clr-green); }
+.text-yellow { color: var(--clr-yellow); }
+.text-danger { color: var(--clr-red); }
+.text-success { color: var(--clr-green); }
+.text-muted { color: var(--text-muted); }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-glow { text-shadow: 0 0 8px rgba(0, 242, 254, 0.2); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+.animate-pulse { animation: pulse 2s infinite; }
+
+/* --- Responsive Media Viewport Breaks --- */
+@media (max-width: 1024px) {
+    .dashboard-container { grid-template-columns: 1fr; }
+    .dashboard-footer-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+    .checkbox-grid { grid-template-columns: 1fr; }
+    .navbar { padding: 1rem; flex-direction: column; gap: 1rem; }
+    .quote-ticker { display: none; }
+}

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldMetrics // Advanced Password Intelligence Dashboard</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js & html2pdf.js via CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="cyber-bg"></div>
+    
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved text-cyan animate-pulse"></i>
+            <span>SHIELD<span class="text-cyan">METRICS</span></span>
+        </div>
+        <div class="nav-actions">
+            <div class="quote-ticker" id="quoteTicker">Securing digital frontiers...</div>
+            <button id="themeToggle" class="btn-icon" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="dashboard-container" id="dashboardPrintArea">
+        <!-- LEFT COLUMN: Analyzer & Generator -->
+        <div class="dash-col col-main">
+            <!-- Analyzer Panel -->
+            <section class="card glass-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-terminal text-cyan"></i> Real-Time Analyzer</h2>
+                    <span class="badge" id="tipOfTheDay">Tip: Length beats complexity.</span>
+                </div>
+                
+                <div class="input-group">
+                    <label for="passwordInput" class="sr-only">Enter password to analyze</label>
+                    <input type="password" id="passwordInput" placeholder="Enter password to scan..." autocomplete="off" spellcheck="false">
+                    <button id="toggleVisibility" class="btn-input-action" aria-label="Toggle password visibility">
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+                    <button id="copyInputBtn" class="btn-input-action" aria-label="Copy input password">
+                        <i class="fa-solid fa-copy"></i>
+                    </button>
+                </div>
+
+                <div class="metrics-summary">
+                    <div class="metric-block">
+                        <span class="lbl">Security Rating</span>
+                        <span class="val strength-text" id="strengthText">Empty</span>
+                    </div>
+                    <div class="metric-block text-right">
+                        <span class="lbl">Metric Score</span>
+                        <span class="val" id="scoreText">0/100</span>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="strengthBar"></div>
+                </div>
+
+                <div class="quick-stats-grid">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-hourglass-half text-purple"></i>
+                        <div>
+                            <span class="lbl">Crack Time Target</span>
+                            <span class="val-sm text-glow" id="crackTimeText">Instant</span>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-chart-pie text-cyan"></i>
+                        <div>
+                            <span class="lbl">Entropy Weight</span>
+                            <span class="val-sm text-glow" id="entropyText">0 bits</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="entropyInterpretation" class="entropy-note"></div>
+                
+                <div class="action-row">
+                    <button id="exportReportBtn" class="btn btn-secondary"><i class="fa-solid fa-file-pdf"></i> Export SecOps Report</button>
+                </div>
+            </section>
+
+            <!-- Generator Panel -->
+            <section class="card glass-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-gears text-purple"></i> Automated Vault Generator</h2>
+                </div>
+                <div class="gen-output-container">
+                    <div id="generatedPasswordDisplay" class="gen-display">Click Generate</div>
+                    <button id="copyGenBtn" class="btn btn-icon-only" aria-label="Copy generated password"><i class="fa-solid fa-copy"></i></button>
+                </div>
+                
+                <div class="gen-controls">
+                    <div class="control-row">
+                        <label for="lengthSlider">Bits Length: <span id="lengthVal" class="text-cyan font-mono">16</span></label>
+                        <input type="range" id="lengthSlider" min="8" max="64" value="16">
+                    </div>
+                    
+                    <div class="checkbox-grid">
+                        <label class="check-container">Uppercase (A-Z)
+                            <input type="checkbox" id="genUpper" checked>
+                            <span class="checkmark"></span>
+                        </label>
+                        <label class="check-container">Lowercase (a-z)
+                            <input type="checkbox" id="genLower" checked>
+                            <span class="checkmark"></span>
+                        </label>
+                        <label class="check-container">Numbers (0-9)
+                            <input type="checkbox" id="genNumbers" checked>
+                            <span class="checkmark"></span>
+                        </label>
+                        <label class="check-container">Symbols (!@#$)
+                            <input type="checkbox" id="genSymbols" checked>
+                            <span class="checkmark"></span>
+                        </label>
+                        <label class="check-container">Exclude Similar (i, l, 1, O, 0)
+                            <input type="checkbox" id="genExcludeSimilar">
+                            <span class="checkmark"></span>
+                        </label>
+                    </div>
+                    <button id="generateBtn" class="btn btn-primary btn-block"><i class="fa-solid fa-wand-magic-sparkles"></i> Synthesize Password</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- RIGHT COLUMN: Checklist & Analytics -->
+        <div class="dash-col col-side">
+            <!-- Checklist Card -->
+            <section class="card glass-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-list-check text-green"></i> Vulnerability Audit</h2>
+                </div>
+                <ul class="checklist" id="checklist">
+                    <li id="chk-len"><i class="fa-solid fa-circle-xmark text-danger"></i> <span class="check-text">Minimum 12 characters</span></li>
+                    <li id="chk-upper"><i class="fa-solid fa-circle-xmark text-danger"></i> <span class="check-text">Capital Letter</span></li>
+                    <li id="chk-lower"><i class="fa-solid fa-circle-xmark text-danger"></i> <span class="check-text">Lowercase Letter</span></li>
+                    <li id="chk-num"><i class="fa-solid fa-circle-xmark text-danger"></i> <span class="check-text">Numerical Digit</span></li>
+                    <li id="chk-sym"><i class="fa-solid fa-circle-xmark text-danger"></i> <span class="check-text">Special Character</span></li>
+                    <li id="chk-rep"><i class="fa-solid fa-circle-check text-success"></i> <span class="check-text">No continuous duplicates</span></li>
+                    <li id="chk-seq"><i class="fa-solid fa-circle-check text-success"></i> <span class="check-text">No obvious sequences</span></li>
+                    <li id="chk-com"><i class="fa-solid fa-circle-check text-success"></i> <span class="check-text">Out of Dictionary blacklist</span></li>
+                </ul>
+            </section>
+
+            <!-- Metrics Chart -->
+            <section class="card glass-card logic-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-chart-line text-cyan"></i> Structural Vector</h2>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="metricsChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Recommendations -->
+            <section class="card glass-card">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-triangle-exclamation text-yellow"></i> Mitigations</h2>
+                </div>
+                <div id="recommendationsList" class="rec-list">
+                    <p class="text-muted">Enter a password to populate security directives...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- BOTTOM CONTAINER: History & Education -->
+    <section class="dashboard-footer-grid">
+        <!-- History Logs -->
+        <div class="card glass-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-clock-rotate-left text-purple"></i> Local Audit Vault</h2>
+                <div>
+                    <button id="clearHistoryBtn" class="btn btn-sm btn-danger"><i class="fa-solid fa-trash-can"></i> Flush All</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Password Snippet</th>
+                            <th>Entropy Score</th>
+                            <th>Timestamp</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <tr><td colspan="4" class="text-center text-muted">Vault logs empty.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Educational Reference Docs -->
+        <div class="card glass-card">
+            <div class="card-header">
+                <h2><i class="fa-solid fa-graduation-cap text-green"></i> Cyber Threat Intel Base</h2>
+            </div>
+            <div class="edu-accordion">
+                <details open>
+                    <summary>What is Shannon Entropy Weight?</summary>
+                    <p>Entropy calculates mathematical randomness based on character selection pools ($R$) and overall length ($L$). The formula sits as $E = L \times \log_2(R)$. Targets exceeding 60-80 bits resist modern computing cluster standard iterations.</p>
+                </details>
+                <details>
+                    <summary>Brute-Force vs Dictionary Attacking Arrays</summary>
+                    <p>Brute-Force methodologies comprehensively run permutations sequentially. Dictionary Attacks bypass this overhead via pre-compiled asset logs, lists of historical database leaks, and predictable baseline character swaps.</p>
+                </details>
+                <details>
+                    <summary>Enterprise Standard Best Practices</summary>
+                    <p>Transition structures from passwords to extended passphrases. Target spacing configurations exceeding 16+ units, leverage programmatic credential vault layers, and enforce strict, singular identity allocations per account vector.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Toast System Alert -->
+    <div id="toast" class="toast-notification" role="alert" aria-live="assertive"></div>
+    <script src="script.js"></script>
+</body>
+</html>
